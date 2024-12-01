@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Solar Interativo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Montserrat", sans-serif;
+  background: linear-gradient(135deg, #1c2331, #0a0f1f);
+  color: #e2e8f0;
+}
+
+#solarSystem {
+  width: 100vw;
+  height: 100vh;
+}
+
+#info {
+  position: absolute;
+  top: 80px;
+  left: 20px;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  max-width: 300px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.5rem;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#controls {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #e2e8f0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+#mobileControls {
+  display: none;
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.arrow {
+  font-size: 2rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #e2e8f0;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.05);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  box-sizing: border-box;
+}
+
+#menu ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+#menu li {
+  padding: 0 15px;
+}
+
+#menu a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: color 0.3s;
+}
+
+#menu a:hover {
+  color: #6c63ff;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.moon-icon {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 30% 30%, #f0f0f0, #d0d0d0);
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.2);
+  margin-right: 10px;
+}
+
+.moon-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  transform: translateX(12%);
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+#menuToggle {
+  display: none;
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1001;
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  #info {
+    font-size: 1rem;
+    max-width: 250px;
+  }
+
+  #controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #mobileControls {
+    display: flex;
+  }
+
+  #menu {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  #menu ul {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 20px 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  #menu.active ul {
+    display: flex;
+  }
+
+  #menu li {
+    padding: 15px 0;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  #menu li:last-child {
+    border-bottom: none;
+  }
+
+  #menu a {
+    font-size: 1.2rem;
+    display: block;
+    padding: 10px;
+  }
+
+  #menu.active .logo {
+    display: none;
+  }
+
+  #menuToggle {
+    display: block;
+  }
+
+  .logo {
+    margin-bottom: 10px;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <nav id="menu">
+      <div class="logo">
+        <a href="index.html"><div class="moon-icon"></div></a>
+        <a href="index.html"><span class="logo-text">Lua Hoje</span></a>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="sistemaSolar.html">Sistema Solar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </nav>
+    <button id="menuToggle">☰</button>
+    <div id="solarSystem"></div>
+    <div id="info">Clique em um planeta para ver informações</div>
+    <div id="loading">Carregando o Sistema Solar...</div>
+    <div id="controls">
+      <button id="toggleRotation">Pausar Rotação</button>
+      <button id="toggleDayNight">Modo Noturno</button>
+      <button id="resetCamera">Resetar Câmera</button>
+    </div>
+    <div id="mobileControls">
+      <button class="arrow" id="prevPlanet">&#8592;</button>
+      <button class="arrow" id="nextPlanet">&#8594;</button>
+    </div>
+
+    <script>
+      let scene, camera, renderer, controls;
+      const planets = [];
+      let rotationEnabled = true;
+      let isNightMode = false;
+      let ambientLight, pointLight;
+      let currentPlanetIndex = 0;
+
+      function init() {
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(
+          75,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          1000
+        );
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById("solarSystem").appendChild(renderer.domElement);
+
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.screenSpacePanning = false;
+        controls.minDistance = 5;
+        controls.maxDistance = 500;
+
+        camera.position.z = 100;
+
+        ambientLight = new THREE.AmbientLight(0x404040, 0.5);
+        scene.add(ambientLight);
+
+        pointLight = new THREE.PointLight(0xffffff, 1.5, 1000);
+        pointLight.position.set(0, 0, 0);
+        scene.add(pointLight);
+
+        createPlanets();
+        addStars();
+
+        window.addEventListener("resize", onWindowResize, false);
+        renderer.domElement.addEventListener("click", onMouseClick, false);
+
+        document
+          .getElementById("toggleRotation")
+          .addEventListener("click", toggleRotation);
+        document
+          .getElementById("toggleDayNight")
+          .addEventListener("click", toggleDayNight);
+        document
+          .getElementById("resetCamera")
+          .addEventListener("click", resetCamera);
+        document
+          .getElementById("prevPlanet")
+          .addEventListener("click", () => changePlanet(-1));
+        document
+          .getElementById("nextPlanet")
+          .addEventListener("click", () => changePlanet(1));
+
+        const menuToggle = document.getElementById("menuToggle");
+        const menu = document.getElementById("menu");
+        menuToggle.addEventListener("click", () => {
+          menu.classList.toggle("active");
+        });
+
+        animate();
+      }
+
+      function createPlanets() {
+        const planetData = [
+          {
+            name: "Sol",
+            size: 20,
+            texture: "textures/8k_sun.jpg",
+            position: 0,
+            emissive: 0xffff00,
+          },
+          {
+            name: "Mercúrio",
+            size: 0.8,
+            texture: "textures/8k_mercury.jpg",
+            position: 28,
+          },
+          {
+            name: "Vênus",
+            size: 1.5,
+            texture: "textures/2k_venus_atmosphere.jpg",
+            position: 44,
+          },
+          {
+            name: "Terra",
+            size: 2,
+            texture: "textures/8k_earth_daymap.jpg",
+            position: 62,
+            moon: {
+              name: "Lua",
+              size: 0.5,
+              texture: "textures/8k_moon.jpg",
+              distance: 5,
+            },
+          },
+          {
+            name: "Marte",
+            size: 1.2,
+            texture: "textures/8k_mars.jpg",
+            position: 78,
+          },
+          {
+            name: "Júpiter",
+            size: 8,
+            texture: "textures/8k_jupiter.jpg",
+            position: 100,
+          },
+          {
+            name: "Saturno",
+            size: 7,
+            texture: "textures/8k_saturn.jpg",
+            position: 138,
+          },
+          {
+            name: "Urano",
+            size: 4,
+            texture: "textures/2k_uranus.jpg",
+            position: 176,
+          },
+          {
+            name: "Netuno",
+            size: 3.5,
+            texture: "textures/2k_neptune.jpg",
+            position: 200,
+          },
+        ];
+
+        let loadedCount = 0;
+        const totalPlanets = planetData.length;
+
+        planetData.forEach((planet, index) => {
+          const geometry = new THREE.SphereGeometry(planet.size, 32, 32);
+          const textureLoader = new THREE.TextureLoader();
+          textureLoader.load(
+            planet.texture,
+            function (texture) {
+              let material;
+              if (planet.name === "Sol") {
+                material = new THREE.MeshBasicMaterial({
+                  map: texture,
+                  emissive: planet.emissive,
+                });
+              } else {
+                material = new THREE.MeshStandardMaterial({
+                  map: texture,
+                  bumpMap: texture,
+                  bumpScale: 0.05,
+                });
+              }
+
+              const mesh = new THREE.Mesh(geometry, material);
+              mesh.position.x = planet.position;
+              mesh.name = planet.name;
+              scene.add(mesh);
+              planets.push(mesh);
+
+              if (planet.name === "Saturno") {
+                addSaturnRings(mesh);
+              }
+
+              if (planet.moon) {
+                addMoon(mesh, planet.moon);
+              }
+
+              loadedCount++;
+              if (loadedCount === totalPlanets) {
+                document.getElementById("loading").style.display = "none";
+                showPlanetInfo(planets[0]);
+                focusOnPlanet(planets[0]);
+              }
+            },
+            undefined,
+            function (error) {
+              console.error("Erro ao carregar a textura:", error);
+              loadedCount++;
+              if (loadedCount === totalPlanets) {
+                document.getElementById("loading").textContent =
+                  "Erro ao carregar algumas texturas. O sistema solar pode estar incompleto.";
+              }
+            }
+          );
+        });
+      }
+
+      function addSaturnRings(saturn) {
+        const innerRadius = saturn.geometry.parameters.radius * 1.2;
+        const outerRadius = saturn.geometry.parameters.radius * 2;
+        const ringGeometry = new THREE.RingGeometry(
+          innerRadius,
+          outerRadius,
+          64
+        );
+        const textureLoader = new THREE.TextureLoader();
+        textureLoader.load("textures/8k_saturn_ring_alpha.png", (texture) => {
+          const ringMaterial = new THREE.MeshBasicMaterial({
+            map: texture,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.8,
+          });
+          const rings = new THREE.Mesh(ringGeometry, ringMaterial);
+          rings.rotation.x = Math.PI / 2;
+          saturn.add(rings);
+        });
+      }
+
+      function addMoon(planet, moonData) {
+        const moonGeometry = new THREE.SphereGeometry(moonData.size, 32, 32);
+        const textureLoader = new THREE.TextureLoader();
+        textureLoader.load(
+          moonData.texture,
+          function (texture) {
+            const moonMaterial = new THREE.MeshStandardMaterial({
+              map: texture,
+              bumpMap: texture,
+              bumpScale: 0.05,
+            });
+
+            const moon = new THREE.Mesh(moonGeometry, moonMaterial);
+            moon.position.x = moonData.distance;
+            moon.name = moonData.name;
+
+            const moonPivot = new THREE.Object3D();
+            moonPivot.add(moon);
+            planet.add(moonPivot);
+          },
+          undefined,
+          function (error) {
+            console.error("Erro ao carregar a textura da Lua:", error);
+          }
+        );
+      }
+
+      function addStars() {
+        const geometry = new THREE.BufferGeometry();
+        const vertices = [];
+
+        for (let i = 0; i < 10000; i++) {
+          vertices.push(THREE.MathUtils.randFloatSpread(2000));
+          vertices.push(THREE.MathUtils.randFloatSpread(2000));
+          vertices.push(THREE.MathUtils.randFloatSpread(2000));
+        }
+
+        geometry.setAttribute(
+          "position",
+          new THREE.Float32BufferAttribute(vertices, 3)
+        );
+
+        const material = new THREE.PointsMaterial({
+          color: 0xffffff,
+          size: 0.1,
+        });
+        const stars = new THREE.Points(geometry, material);
+        scene.add(stars);
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (rotationEnabled) {
+          planets.forEach((planet) => {
+            planet.rotation.y += 0.001;
+            if (planet.name === "Saturno" && planet.children.length > 0) {
+              planet.children[0].rotation.z += 0.0005;
+            }
+            if (planet.name === "Terra" && planet.children.length > 0) {
+              planet.children[0].rotation.y += 0.005;
+            }
+          });
+        }
+        controls.update();
+        TWEEN.update();
+        renderer.render(scene, camera);
+      }
+
+      function onMouseClick(event) {
+        const mouse = new THREE.Vector2(
+          (event.clientX / window.innerWidth) * 2 - 1,
+          -(event.clientY / window.innerHeight) * 2 + 1
+        );
+
+        const raycaster = new THREE.Raycaster();
+        raycaster.setFromCamera(mouse, camera);
+
+        const intersects = raycaster.intersectObjects(planets, true);
+
+        if (intersects.length > 0) {
+          let planet = intersects[0].object;
+          if (planet.name === "Lua") {
+            planet = planet.parent.parent;
+          }
+          currentPlanetIndex = planets.indexOf(planet);
+          showPlanetInfo(planet);
+          focusOnPlanet(planet);
+        }
+      }
+
+      function showPlanetInfo(planet) {
+        const planetInfo = {
+          Sol: "Estrela central do nosso sistema solar.",
+          Mercúrio: "O menor planeta e o mais próximo do Sol.",
+          Vênus:
+            "Conhecido como o 'gêmeo' da Terra devido ao tamanho semelhante.",
+          Terra: "Nosso planeta natal, o único conhecido a abrigar vida. Possui um satélite natural: a Lua.",
+          Lua: "O único satélite natural da Terra, responsável pelas marés e iluminação noturna.",
+          Marte:
+            "Conhecido como o 'Planeta Vermelho' devido à sua cor característica.",
+          Júpiter: "O maior planeta do sistema solar.",
+          Saturno: "Famoso por seus anéis visíveis.",
+          Urano: "O primeiro planeta descoberto com o uso de um telescópio.",
+          Netuno: "O planeta mais distante conhecido em nosso sistema solar.",
+        };
+
+        let infoText = `<strong>Planeta:</strong> ${planet.name}<br><br>${planetInfo[planet.name]}`;
+
+        if (planet.name === "Terra") {
+          infoText += `<br><br><strong>Lua:</strong> ${planetInfo["Lua"]}`;
+        }
+
+        document.getElementById("info").innerHTML = infoText;
+      }
+
+      function focusOnPlanet(planet) {
+        const distance = planet.geometry.parameters.radius * 5;
+        new TWEEN.Tween(camera.position)
+          .to(
+            {
+              x: planet.position.x,
+              y: planet.position.y,
+              z: planet.position.z + distance,
+            },
+            1000
+          )
+          .easing(TWEEN.Easing.Cubic.Out)
+          .start();
+
+        new TWEEN.Tween(controls.target)
+          .to(
+            {
+              x: planet.position.x,
+              y: planet.position.y,
+              z: planet.position.z,
+            },
+            1000
+          )
+          .easing(TWEEN.Easing.Cubic.Out)
+          .start();
+      }
+
+      function toggleRotation() {
+        rotationEnabled = !rotationEnabled;
+        document.getElementById("toggleRotation").textContent = rotationEnabled
+          ? "Pausar Rotação"
+          : "Retomar Rotação";
+      }
+
+      function toggleDayNight() {
+        isNightMode = !isNightMode;
+        if (isNightMode) {
+          ambientLight.intensity = 0.1;
+          pointLight.intensity = 0.5;
+          scene.background = new THREE.Color(0x000011);
+        } else {
+          ambientLight.intensity = 0.5;
+          pointLight.intensity = 1.5;
+          scene.background = null;
+        }
+        document.getElementById("toggleDayNight").textContent = isNightMode
+          ? "Modo Diurno"
+          : "Modo Noturno";
+      }
+
+      function resetCamera() {
+        new TWEEN.Tween(camera.position)
+          .to({ x: 0, y: 0, z: 100 }, 1000)
+          .easing(TWEEN.Easing.Cubic.Out)
+          .start();
+
+        new TWEEN.Tween(controls.target)
+          .to({ x: 0, y: 0, z: 0 }, 1000)
+          .easing(TWEEN.Easing.Cubic.Out)
+          .start();
+      }
+
+      function onWindowResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+
+      function changePlanet(direction) {
+        const planetOrder = [
+          "Sol",
+          "Mercúrio",
+          "Vênus",
+          "Terra",
+          "Marte",
+          "Júpiter",
+          "Saturno",
+          "Urano",
+          "Netuno",
+        ];
+        const currentPlanet = planets[currentPlanetIndex].name;
+        let newIndex = planetOrder.indexOf(currentPlanet);
+
+        newIndex =
+          (newIndex + direction + planetOrder.length) % planetOrder.length;
+        const newPlanetName = planetOrder[newIndex];
+
+        let newPlanet;
+        if (newPlanetName === "Lua") {
+          newPlanet = planets.find((p) => p.name === "Terra").children[0].children[0];
+        } else {
+          newPlanet = planets.find((planet) => planet.name === newPlanetName);
+        }
+        currentPlanetIndex = planets.indexOf(newPlanet);
+
+        showPlanetInfo(newPlanet);
+        focusOnPlanet(newPlanet);
+      }
+
+      init();
+    </script>
+  </body>
+</html>

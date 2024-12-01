@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blog - Lua Hoje</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --primary-color: #6c63ff;
+            --secondary-color: #6b6eff;
+            --background-color: #0a0f1f;
+            --text-color: #e2e8f0;
+            --card-background: rgba(255, 255, 255, 0.05);
+            --card-hover: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Montserrat", sans-serif;
+            background: linear-gradient(135deg, #1c2331, var(--background-color));
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+            width: 100%;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.3);
+            color: #a0aec0;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .moon-icon {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #f0f0f0, #d0d0d0);
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .moon-icon::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            transform: translateX(12%);
+        }
+
+        .crater {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.2);
+            box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .crater-1 {
+            width: 12px;
+            height: 12px;
+            top: 20%;
+            left: 15%;
+        }
+
+        .crater-2 {
+            width: 18px;
+            height: 18px;
+            bottom: 15%;
+            left: 30%;
+        }
+
+        .crater-3 {
+            width: 10px;
+            height: 10px;
+            top: 50%;
+            right: 20%;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .blog-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .blog-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .blog-post {
+            background: var(--card-background);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .blog-post h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .blog-post .date {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .blog-post p {
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+        }
+
+        .read-more:hover {
+            color: var(--background-color);
+            background-color: var(--primary-color);
+        }
+
+        .blog-post-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background-color: rgba(108, 99, 255, 0.2);
+            padding: 10px;
+            border-left: 4px solid var(--primary-color);
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .key-point {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            bottom: 5px;
+            width: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+        }
+
+        .blog-post .content {
+            max-height: 300px;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .blog-post.expanded .content {
+            max-height: none;
+        }
+
+        @media (max-width: 768px) {
+            .blog-container {
+                padding: 1rem;
+            }
+
+            .blog-post {
+                padding: 1.5rem;
+            }
+
+            .blog-title {
+                font-size: 2rem;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav ul li a {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                font-size: 1.5rem;
+            }
+
+            .moon-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .crater-1 {
+                width: 8px;
+                height: 8px;
+            }
+
+            .crater-2 {
+                width: 12px;
+                height: 12px;
+            }
+
+            .crater-3 {
+                width: 6px;
+                height: 6px;
+            }
+
+            .logo-text {
+                font-size: 1.3rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .blog-post h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+<div class="logo">
+<div class="moon-icon">
+<div class="crater crater-1"></div>
+<div class="crater crater-2"></div>
+<div class="crater crater-3"></div>
+</div>
+<span class="logo-text">Lua Hoje</span>
+</div>
+<nav>
+<ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="sistemaSolar.html">Sistema Solar</a></li>
+<li><a href="blog.html">Blog</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<div class="blog-container">
+<h1 class="blog-title">Blog Lunar</h1><article class="blog-post"><img alt="Imagem relacionada ao artigo" class="blog-post-image" src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w2ODExNDB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3MzI5MjgwODZ8&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=1080"/><h2>A Lua: Uma Nova Perspectiva</h2><div class="date">Publicado em 29 de novembro de 2024</div><div class="content"><div class="highlight">Novas descobertas estão lançando luz sobre a história e o futuro de nosso <span class="key-point">satélite</span> celeste.</div><p>Cientistas descobriram recentemente que a <span class="key-point">Lua</span> pode ter uma quantidade surpreendente de água, tanto em forma líquida quanto em forma de gelo. A <span class="key-point">sonda</span> Lunar Reconnaissance Orbiter (LRO) da <span class="key-point">NASA</span> detectou evidências de assinaturas espectrais de gelo de água em crateras permanentemente sombreadas perto dos polos lunares. Os dados sugerem que essas regiões podem abrigar até 40 bilhões de toneladas métricas de água, o equivalente a cerca de 30 milhões de piscinas olímpicas.</p><p>Essas descobertas têm implicações significativas para futuras missões humanas à <span class="key-point">Lua</span>. A água é essencial para a vida e pode ser usada para beber, produzir oxigênio e cultivar alimentos. Encontrar água na <span class="key-point">Lua</span> permitiria que os <span class="key-point">astronautas</span> ficassem por períodos mais longos e realizassem experiências científicas mais complexas.</p><h3>Destaques da Missão:</h3><div class="timeline"><div class="timeline-item">Destaques:</div></div><div class="highlight"> Evidências de água líquida e gelo descobertas nas crateras polares da <span class="key-point">Lua</span>
+ Estima-se que existam até 40 bilhões de toneladas métricas de água
+ As descobertas têm implicações para futuras missões humanas à <span class="key-point">Lua</span>
+ A água pode ser usada para beber, produzir oxigênio e cultivar alimentos
+ A <span class="key-point">Lua</span> pode ter abrigado um oceano há bilhões de anos</div><p>Embora a água seja um recurso precioso, também existem preocupações sobre seu uso. Extrair água da <span class="key-point">Lua</span> requer um consumo significativo de energia e poderia potencialmente levar à poluição. Além disso, acredita-se que a <span class="key-point">Lua</span> tenha abrigado um oceano subterrâneo há bilhões de anos. Entender a história desse oceano nos ajudará a aprender mais sobre a formação e evolução da <span class="key-point">Lua</span>.</p></div><span class="read-more">Ler mais</span></article><article class="blog-post"><img alt="Imagem relacionada ao artigo" class="blog-post-image" src="https://images.unsplash.com/photo-1517470756706-e3045ab66778?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w2ODExNDB8MHwxfHJhbmRvbXx8fHx8fHx8fDE3MzI5MjgwMjV8&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=1080"/><h2>Descoberta Lunar: Água no Pólo Sul da Lua</h2><div class="date">Publicado em 29 de novembro de 2024</div><div class="content"><div class="highlight">Os cientistas ficaram maravilhados com a recente <span class="key-point">descoberta</span> de água no pólo sul da <span class="key-point">Lua</span>. A <span class="key-point">missão</span> Lunar Reconnaissance Orbiter (LRO) da <span class="key-point">NASA</span> identificou depósitos de gelo de água em crateras permanentemente sombreadas perto do pólo sul da <span class="key-point">Lua</span>.</div><p>Importância da <span class="key-point">Descoberta</span></p><p>Esta <span class="key-point">descoberta</span> é significativa por vários motivos. Em primeiro lugar, ela confirma a hipótese de longa data de que a água existe na <span class="key-point">Lua</span>. Em segundo lugar, esta água poderia ser um recurso valioso para futuras missões lunares tripuladas, potencialmente reduzindo a necessidade de transportar água da Terra.</p><h3>Destaques da Missão:</h3><div class="timeline"><div class="timeline-item">Destaques da <span class="key-point">Missão</span></div></div><div class="highlight"> A LRO usou um instrumento chamado Diviner Lunar Radiometer Experiment (Diviner) para detectar a água.
+ O Diviner mede as emissões de calor da superfície lunar para determinar sua composição.
+ Os depósitos de gelo foram encontrados em crateras perto do pólo sul da <span class="key-point">Lua</span>.
+ O gelo foi estimado em vários metros de espessura.
+ A água pode ser acessada por futuras missões lunares.</div><p>Implicações Científicas</p></div><span class="read-more">Ler mais</span></article>
+<!-- Os artigos do blog serão inseridos aqui pelo script Python -->
+</div>
+</main>
+<footer>
+<p>© 2024 LuaHoje.com | Política de Privacidade</p>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const readMoreButtons = document.querySelectorAll('.read-more');
+            
+            readMoreButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const article = this.closest('.blog-post');
+                    article.classList.toggle('expanded');
+                    
+                    if (article.classList.contains('expanded')) {
+                        this.textContent = 'Ler menos';
+                    } else {
+                        this.textContent = 'Ler mais';
+                        article.scrollIntoView({behavior: 'smooth'});
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

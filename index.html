@@ -11,316 +11,433 @@
       rel="stylesheet"
     />
     <style>
-      :root {
-        --primary-color: #6c63ff;
-        --secondary-color: #6b6eff;
-        --background-color: #0a0f1f;
-        --text-color: #e2e8f0;
-        --card-background: rgba(255, 255, 255, 0.05);
-        --card-hover: rgba(255, 255, 255, 0.1);
-      }
+:root {
+  --primary-color: #6c63ff;
+  --secondary-color: #6b6eff;
+  --background-color: #0a0f1f;
+  --text-color: #e2e8f0;
+  --card-background: rgba(255, 255, 255, 0.05);
+  --card-hover: rgba(255, 255, 255, 0.1);
+}
 
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-      body {
-        font-family: "Montserrat", sans-serif;
-        background: linear-gradient(135deg, #1c2331, var(--background-color));
-        color: var(--text-color);
-        line-height: 1.6;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
+body {
+  font-family: "Montserrat", sans-serif;
+  background: linear-gradient(135deg, #1c2331, var(--background-color));
+  color: var(--text-color);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
-      header {
-        background-color: rgba(255, 255, 255, 0.05);
-        padding: 1.5rem;
-        text-align: center;
-        font-size: 2rem;
-        font-weight: 600;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        letter-spacing: 2px;
-        width: 100%;
-      }
+header {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  letter-spacing: 2px;
+  width: 100%;
+}
 
-      main {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 2rem;
-        width: 100%;
-      }
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  width: 100%;
+}
 
-      #moon3D {
-        width: 350px;
-        height: 350px;
-        margin: 2rem 0;
-        position: relative;
-        background: var(--card-background);
-        border-radius: 50%;
-        box-shadow: 0 0 50px rgba(108, 99, 255, 0.2);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
+#moon3D {
+  width: 350px;
+  height: 350px;
+  margin: 2rem 0;
+  position: relative;
+  background: var(--card-background);
+  border-radius: 50%;
+  box-shadow: 0 0 50px rgba(108, 99, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-      #loading {
-        font-size: 1rem;
-        color: var(--text-color);
-      }
+#loading {
+  font-size: 1rem;
+  color: var(--text-color);
+}
 
-      .info {
-        background: var(--card-background);
-        padding: 2rem;
-        border-radius: 15px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        max-width: 1000px;
-        width: 100%;
-        text-align: center;
-      }
+.info {
+  background: var(--card-background);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  max-width: 1000px;
+  width: 100%;
+  text-align: center;
+}
 
-      h1 {
-        color: var(--primary-color);
-        font-size: 2.5rem;
-        margin-bottom: 2rem;
-        text-transform: uppercase;
-        letter-spacing: 3px;
-      }
+h1 {
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
 
-      .info-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 2rem;
-      }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
 
-      .info-item {
-        background: var(--card-background);
-        padding: 1.5rem;
-        border-radius: 12px;
-        transition: all 0.3s ease;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-      }
+.info-item {
+  background: var(--card-background);
+  padding: 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
 
-      .info-item:hover {
-        transform: translateY(-10px);
-        background: var(--card-hover);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-      }
+.info-item:hover {
+  transform: translateY(-10px);
+  background: var(--card-hover);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
 
-      .info-item p {
-        margin-bottom: 0.8rem;
-        font-size: 1.25rem;
-      }
+.info-item p {
+  margin-bottom: 0.8rem;
+  font-size: 1.25rem;
+}
 
-      .highlight {
-        color: var(--secondary-color);
-        font-weight: bold;
-        font-size: 1.1rem;
-      }
+.highlight {
+  color: var(--secondary-color);
+  font-weight: bold;
+  font-size: 1.1rem;
+}
 
-      #reloadBtn {
-        margin-top: 3rem;
-        padding: 1rem 2rem;
-        background-color: var(--primary-color);
-        color: white;
-        border: none;
-        border-radius: 30px;
-        cursor: pointer;
-        font-size: 1.1rem;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
+#reloadBtn {
+  margin-top: 3rem;
+  padding: 1rem 2rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
 
-      #reloadBtn:hover {
-        background-color: #5a52e5;
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(108, 99, 255, 0.6);
-      }
+#reloadBtn:hover {
+  background-color: #5a52e5;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.6);
+}
 
-      footer {
-        background-color: rgba(0, 0, 0, 0.3);
-        color: #a0aec0;
-        text-align: center;
-        padding: 1.5rem;
-        font-size: 0.9rem;
-        width: 100%;
-      }
+footer {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #a0aec0;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  width: 100%;
+}
 
-      #clock {
-        font-size: 2rem;
-        margin-bottom: 1rem;
-        color: var(--primary-color);
-      }
+#clock, #date {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
 
-      #fullMoonCountdown,
-      #moonVisibility,
-      #moonFact {
-        margin-top: 2rem;
-        background: var(--card-background);
-        padding: 1rem;
-        border-radius: 12px;
-        text-align: center;
-        max-width: 1000px;
-        width: 100%;
-      }
+#currentPhase {
+  font-size: 1.5rem;
+  color: var(--secondary-color);
+  margin-top: 0.5rem;
+}
 
-      .logo {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 15px;
-      }
+.date-time-phase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+}
 
-      .moon-icon {
-        width: 60px;
-        height: 60px;
-        background: radial-gradient(circle at 30% 30%, #f0f0f0, #d0d0d0);
-        border-radius: 50%;
-        position: relative;
-        overflow: hidden;
-        box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.2);
-      }
+.date-time {
+  display: flex;
+  gap: 1rem;
+}
 
-      .moon-icon::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.3);
-        border-radius: 50%;
-        transform: translateX(12%);
-      }
+#fullMoonCountdown,
+#moonVisibility,
+#moonFact {
+  margin-top: 2rem;
+  background: var(--card-background);
+  padding: 1rem;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 1000px;
+  width: 100%;
+}
 
-      .crater {
-        position: absolute;
-        border-radius: 50%;
-        background: rgba(0, 0, 0, 0.2);
-        box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.3);
-      }
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
 
-      .crater-1 {
-        width: 12px;
-        height: 12px;
-        top: 20%;
-        left: 15%;
-      }
+.moon-icon {
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, #f0f0f0, #d0d0d0);
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.2);
+}
 
-      .crater-2 {
-        width: 18px;
-        height: 18px;
-        bottom: 15%;
-        left: 30%;
-      }
+.moon-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  transform: translateX(12%);
+}
 
-      .crater-3 {
-        width: 10px;
-        height: 10px;
-        top: 50%;
-        right: 20%;
-      }
+.crater {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.3);
+}
 
-      .logo-text {
-        font-size: 2rem;
-        font-weight: 600;
-        color: var(--text-color);
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-      }
+.crater-1 {
+  width: 12px;
+  height: 12px;
+  top: 20%;
+  left: 15%;
+}
 
-      @media (max-width: 480px) {
-        .moon-icon {
-          width: 40px;
-          height: 40px;
-        }
+.crater-2 {
+  width: 18px;
+  height: 18px;
+  bottom: 15%;
+  left: 30%;
+}
 
-        .crater-1 {
-          width: 8px;
-          height: 8px;
-        }
+.crater-3 {
+  width: 10px;
+  height: 10px;
+  top: 50%;
+  right: 20%;
+}
 
-        .crater-2 {
-          width: 12px;
-          height: 12px;
-        }
+.logo-text {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-color);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
 
-        .crater-3 {
-          width: 6px;
-          height: 6px;
-        }
+nav {
+  margin-top: 1rem;
+}
 
-        .logo-text {
-          font-size: 1.6rem;
-        }
-      }
+nav ul {
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
 
-      @media (max-width: 768px) {
-        #moon3D {
-          width: 250px;
-          height: 250px;
-        }
+nav ul li a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
 
-        .info,
-        #fullMoonCountdown,
-        #moonVisibility,
-        #moonFact {
-          padding: 1.5rem;
-        }
+nav ul li a:hover {
+  color: var(--primary-color);
+}
 
-        h1 {
-          font-size: 1.8rem;
-        }
+@media (max-width: 768px) {
+  #moon3D {
+    width: 250px;
+    height: 250px;
+  }
 
-        .info-grid {
-          grid-template-columns: 1fr;
-        }
+  .info,
+  #fullMoonCountdown,
+  #moonVisibility,
+  #moonFact {
+    padding: 1.5rem;
+  }
 
-        #reloadBtn {
-          padding: 0.7rem 1.4rem;
-          font-size: 0.9rem;
-        }
-      }
+  h1 {
+    font-size: 1.8rem;
+  }
 
-      @media (max-width: 480px) {
-        header {
-          font-size: 1.5rem;
-        }
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
 
-        main {
-          padding: 1.5rem 1rem;
-        }
+  #reloadBtn {
+    padding: 0.7rem 1.4rem;
+    font-size: 0.9rem;
+  }
 
-        #moon3D {
-          width: 200px;
-          height: 200px;
-        }
+  .date-time {
+    flex-direction: column;
+    align-items: center;
+  }
 
-        h1 {
-          font-size: 1.5rem;
-        }
+  #clock, #date {
+    font-size: 1.5rem;
+  }
 
-        .info-item p {
-          font-size: 0.85rem;
-        }
+  #currentPhase {
+    font-size: 1.2rem;
+  }
+}
 
-        #reloadBtn {
-          padding: 0.6rem 1.2rem;
-          font-size: 0.8rem;
-        }
+@media (max-width: 480px) {
+  header {
+    font-size: 1.5rem;
+  }
 
-        #clock {
-          font-size: 1.5rem;
-        }
-      }
+  main {
+    padding: 1.5rem 1rem;
+  }
+
+  #moon3D {
+    width: 200px;
+    height: 200px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .info-item p {
+    font-size: 0.85rem;
+  }
+
+  #reloadBtn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.8rem;
+  }
+
+  #clock, #date {
+    font-size: 1.2rem;
+  }
+
+  #currentPhase {
+    font-size: 1rem;
+  }
+
+  .moon-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .crater-1 {
+    width: 8px;
+    height: 8px;
+  }
+
+  .crater-2 {
+    width: 12px;
+    height: 12px;
+  }
+
+  .crater-3 {
+    width: 6px;
+    height: 6px;
+  }
+
+  .logo-text {
+    font-size: 1.6rem;
+  }
+
+  nav ul {
+    gap: 1rem;
+  }
+
+  nav ul li a {
+    font-size: 1rem;
+  }
+}
+
+.language-selector {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+#languageSelector {
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--text-color);
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--primary-color);
+  border-radius: 20px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px top 50%;
+  background-size: 10px auto;
+  padding-right: 30px;
+}
+
+#languageSelector:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+#languageSelector:focus {
+  box-shadow: 0 0 0 2px var(--secondary-color);
+}
+
+#languageSelector option {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+  .language-selector {
+    top: 10px;
+    right: 10px;
+  }
+
+  #languageSelector {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
     </style>
   </head>
   <body>
@@ -331,56 +448,75 @@
                 <div class="crater crater-2"></div>
                 <div class="crater crater-3"></div>
             </div>
-            <span class="logo-text">Lua Hoje</span>
+            <span class="logo-text" id="headerTitle">Lua Hoje</span>
         </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" id="navHome">Início</a></li>
+                <li><a href="sistemaSolar.html">Sistema Solar</a></li>
+                <li><a href="blog.html" id="navBlog">Blog</a></li>
+            </ul>
+        </nav>
     </header>
+    <div class="language-selector">
+      <select id="languageSelector">
+        <option value="pt">🇧🇷 Português</option>
+        <option value="en">🇺🇸 English</option>
+      </select>
+    </div>
     <main>
-      <div id="clock">00:00:00</div>
+      <div class="date-time-phase">
+        <div class="date-time">
+          <div id="date"></div>
+          <div id="clock"></div>
+        </div>
+        <div id="currentPhase"></div>
+      </div>
       <div id="moon3D">
         <canvas id="moonCanvas"></canvas>
         <div id="loading">Carregando...</div>
       </div>
       <div class="info">
-        <h1>Informações Lunares</h1>
+        <h1 id="infoTitle">Informações Lunares</h1>
         <div class="info-grid">
           <div class="info-item">
             <p>
-              Fase: <span class="highlight" id="moonPhase">Carregando...</span>
+              <span id="phaseLabel">Fase:</span> <span class="highlight" id="moonPhase">Carregando...</span>
             </p>
             <p>
-              Iluminação:
+              <span id="illuminationLabel">Iluminação:</span>
               <span class="highlight" id="illumination">Carregando...</span>
             </p>
             <p>
-              Idade da Lua:
+              <span id="ageLabel">Idade da Lua:</span>
               <span class="highlight" id="moonAge">Carregando...</span>
             </p>
           </div>
           <div class="info-item">
             <p>
-              Nascer da Lua:
+              <span id="moonriseLabel">Nascer da Lua:</span>
               <span class="highlight" id="moonrise">Carregando...</span>
             </p>
             <p>
-              Pôr da Lua:
+              <span id="moonsetLabel">Pôr da Lua:</span>
               <span class="highlight" id="moonset">Carregando...</span>
             </p>
             <p>
-              Distância:
+              <span id="distanceLabel">Distância:</span>
               <span class="highlight" id="moonDistance">Carregando...</span>
             </p>
           </div>
           <div class="info-item">
             <p>
-              Signo Lunar:
+              <span id="moonSignLabel">Signo Lunar:</span>
               <span class="highlight" id="moonSign">Carregando...</span>
             </p>
             <p>
-              Signo Solar:
+              <span id="sunSignLabel">Signo Solar:</span>
               <span class="highlight" id="sunSign">Carregando...</span>
             </p>
             <p>
-              Próxima Lua Nova:
+              <span id="nextNewMoonLabel">Próxima Lua Nova:</span>
               <span class="highlight" id="nextNewMoon">Carregando...</span>
             </p>
           </div>
@@ -392,11 +528,94 @@
       <button id="reloadBtn">Atualizar Dados</button>
     </main>
     <footer>
-      <p>© 2024 LuaHoje.com | Política de Privacidade</p>
+      <p id="footerText">© 2024 LuaHoje.com | Política de Privacidade</p>
     </footer>
 
     <script>
       let scene, camera, renderer, moon, controls, moonLight;
+      let currentLanguage = 'pt';
+
+      const translations = {
+        pt: {
+          headerTitle: "Lua Hoje",
+          navHome: "Início",
+          navBlog: "Blog",
+          loading: "Carregando...",
+          infoTitle: "Informações Lunares",
+          phaseLabel: "Fase:",
+          illuminationLabel: "Iluminação:",
+          ageLabel: "Idade da Lua:",
+          moonriseLabel: "Nascer da Lua:",
+          moonsetLabel: "Pôr da Lua:",
+          distanceLabel: "Distância:",
+          moonSignLabel: "Signo Lunar:",
+          sunSignLabel: "Signo Solar:",
+          nextNewMoonLabel: "Próxima Lua Nova:",
+          currentPhase: "Fase atual:",
+          nextFullMoon: "Próxima Lua Cheia em:",
+          moonVisibility: "Visibilidade da Lua:",
+          visible: "Visível",
+          notVisible: "Não visível",
+          funFact: "Curiosidade:",
+          reloadBtn: "Atualizar Dados",
+          days: "dias",
+          hours: "horas",
+          minutes: "minutos",
+          footerText: "© 2024 LuaHoje.com | Política de Privacidade"
+        },
+        en: {
+          headerTitle: "Moon Today",
+          navHome: "Home",
+          navBlog: "Blog",
+          loading: "Loading...",
+          infoTitle: "Lunar Information",
+          phaseLabel: "Phase:",
+          illuminationLabel: "Illumination:",
+          ageLabel: "Moon Age:",
+          moonriseLabel: "Moonrise:",
+          moonsetLabel: "Moonset:",
+          distanceLabel: "Distance:",
+          moonSignLabel: "Lunar Sign:",
+          sunSignLabel: "Solar Sign:",
+          nextNewMoonLabel: "Next New Moon:",
+          currentPhase: "Current phase:",
+          nextFullMoon: "Next Full Moon in:",
+          moonVisibility: "Moon Visibility:",
+          visible: "Visible",
+          notVisible: "Not visible",
+          funFact: "Fun Fact:",
+          reloadBtn: "Reload Data",
+          days: "days",
+          hours: "hours",
+          minutes: "minutes",
+          footerText: "© 2024 MoonToday.com | Privacy Policy"
+        }
+      };
+
+      function changeLanguage(lang) {
+        currentLanguage = lang;
+        updateUIText();
+        getMoonData();
+      }
+
+      function updateUIText() {
+        document.getElementById("headerTitle").textContent = translations[currentLanguage].headerTitle;
+        document.getElementById("navHome").textContent = translations[currentLanguage].navHome;
+        document.getElementById("navBlog").textContent = translations[currentLanguage].navBlog;
+        document.getElementById("loading").textContent = translations[currentLanguage].loading;
+        document.getElementById("infoTitle").textContent = translations[currentLanguage].infoTitle;
+        document.getElementById("phaseLabel").textContent = translations[currentLanguage].phaseLabel;
+        document.getElementById("illuminationLabel").textContent = translations[currentLanguage].illuminationLabel;
+        document.getElementById("ageLabel").textContent = translations[currentLanguage].ageLabel;
+        document.getElementById("moonriseLabel").textContent = translations[currentLanguage].moonriseLabel;
+        document.getElementById("moonsetLabel").textContent = translations[currentLanguage].moonsetLabel;
+        document.getElementById("distanceLabel").textContent = translations[currentLanguage].distanceLabel;
+        document.getElementById("moonSignLabel").textContent = translations[currentLanguage].moonSignLabel;
+        document.getElementById("sunSignLabel").textContent = translations[currentLanguage].sunSignLabel;
+        document.getElementById("nextNewMoonLabel").textContent = translations[currentLanguage].nextNewMoonLabel;
+        document.getElementById("reloadBtn").textContent = translations[currentLanguage].reloadBtn;
+        document.getElementById("footerText").textContent = translations[currentLanguage].footerText;
+      }
 
       function init3DMoon() {
         scene = new THREE.Scene();
@@ -419,7 +638,7 @@
         const geometry = new THREE.SphereGeometry(1, 64, 64);
         const textureLoader = new THREE.TextureLoader();
         textureLoader.load(
-          "https://s3-us-west-2.amazonaws.com/s.cdpn.io/17271/lroc_color_poles_1k.jpg",
+          "textures/8k_moon.jpg",
           function (texture) {
             const material = new THREE.MeshPhongMaterial({
               map: texture,
@@ -494,23 +713,42 @@
         } catch (error) {
           console.error("Erro ao obter dados da lua:", error);
           document.querySelectorAll(".highlight").forEach((el) => {
-            el.innerText = "Erro ao carregar";
+            el.innerText = translations[currentLanguage].loading;
           });
         }
       }
 
       function translatePhase(phase) {
         const phases = {
-          "New Moon": "Lua Nova",
-          "Waxing Crescent": "Crescente",
-          "First Quarter": "Quarto Crescente",
-          "Waxing Gibbous": "Gibosa Crescente",
-          "Full Moon": "Lua Cheia",
-          "Waning Gibbous": "Gibosa Minguante",
-          "Last Quarter": "Quarto Minguante",
-          "Waning Crescent": "Minguante",
+          "New Moon": currentLanguage === 'pt' ? "Lua Nova" : "New Moon",
+          "Waxing Crescent": currentLanguage === 'pt' ? "Crescente" : "Waxing Crescent",
+          "First Quarter": currentLanguage === 'pt' ? "Quarto Crescente" : "First Quarter",
+          "Waxing Gibbous": currentLanguage === 'pt' ? "Gibosa Crescente" : "Waxing Gibbous",
+          "Full Moon": currentLanguage === 'pt' ? "Lua Cheia" : "Full Moon",
+          "Waning Gibbous": currentLanguage === 'pt' ? "Gibosa Minguante" : "Waning Gibbous",
+          "Last Quarter": currentLanguage === 'pt' ? "Quarto Minguante" : "Last Quarter",
+          "Waning Crescent": currentLanguage === 'pt' ? "Minguante" : "Waning Crescent",
         };
         return phases[phase] || phase;
+      }
+
+      function translateZodiacSign(sign) {
+        if (currentLanguage === 'en') return sign;
+        const signs = {
+          "Aries": "Áries",
+          "Taurus": "Touro",
+          "Gemini": "Gêmeos",
+          "Cancer": "Câncer",
+          "Leo": "Leão",
+          "Virgo": "Virgem",
+          "Libra": "Libra",
+          "Scorpio": "Escorpião",
+          "Sagittarius": "Sagitário",
+          "Capricorn": "Capricórnio",
+          "Aquarius": "Aquário",
+          "Pisces": "Peixes"
+        };
+        return signs[sign] || sign;
       }
 
       function formatDate(dateString) {
@@ -523,13 +761,20 @@
           minute: "2-digit",
           timeZoneName: "short",
         };
-        return new Date(dateString).toLocaleDateString("pt-BR", options);
+        return new Date(dateString).toLocaleDateString(currentLanguage === 'pt' ? "pt-BR" : "en-US", options);
       }
 
-      function updateClock() {
+      function updateDateTime() {
         const now = new Date();
-        const timeString = now.toLocaleTimeString("pt-BR");
-        document.getElementById("clock").textContent = timeString;
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+        
+        document.getElementById("date").textContent = now.toLocaleDateString(currentLanguage === 'pt' ? 'pt-BR' : 'en-US', dateOptions);
+        document.getElementById("clock").textContent = now.toLocaleTimeString(currentLanguage === 'pt' ? 'pt-BR' : 'en-US', timeOptions);
+      }
+
+      function updateCurrentPhase(phase) {
+        document.getElementById("currentPhase").textContent = `${translations[currentLanguage].currentPhase} ${translatePhase(phase)}`;
       }
 
       function updateFullMoonCountdown(nextFullMoonDate) {
@@ -547,46 +792,53 @@
 
         document.getElementById(
           "fullMoonCountdown"
-        ).textContent = `Próxima Lua Cheia em: ${days} dias, ${hours} horas e ${minutes} minutos`;
+        ).textContent = `${translations[currentLanguage].nextFullMoon} ${days} ${translations[currentLanguage].days}, ${hours} ${translations[currentLanguage].hours} ${translations[currentLanguage].minutes} ${minutes}`;
       }
 
       function updateMoonVisibility(moonAltitude) {
-        const visibility = moonAltitude > 0 ? "Visível" : "Não visível";
+        const visibility = moonAltitude > 0 ? translations[currentLanguage].visible : translations[currentLanguage].notVisible;
         document.getElementById(
           "moonVisibility"
-        ).textContent = `Visibilidade da Lua: ${visibility} (Altitude: ${moonAltitude.toFixed(
-          2
-        )}°)`;
+        ).textContent = `${translations[currentLanguage].moonVisibility} ${visibility} (Altitude: ${moonAltitude.toFixed(2)}°)`;
       }
 
-      const moonFacts = [
-        "A lua é o único satélite natural da Terra.",
-        "A lua não tem atmosfera.",
-        "A lua está se afastando da Terra a uma taxa de 3,8 cm por ano.",
-        "A gravidade na lua é cerca de 1/6 da gravidade na Terra.",
-        "A lua completa uma rotação em torno de seu eixo no mesmo tempo que leva para orbitar a Terra.",
-      ];
+      const moonFacts = {
+        pt: [
+          "A lua é o único satélite natural da Terra.",
+          "A lua não tem atmosfera.",
+          "A lua está se afastando da Terra a uma taxa de 3,8 cm por ano.",
+          "A gravidade na lua é cerca de 1/6 da gravidade na Terra.",
+          "A lua completa uma rotação em torno de seu eixo no mesmo tempo que leva para orbitar a Terra.",
+        ],
+        en: [
+          "The moon is Earth's only natural satellite.",
+          "The moon has no atmosphere.",
+          "The moon is moving away from Earth at a rate of 3.8 cm per year.",
+          "The moon's gravity is about 1/6 of Earth's gravity.",
+          "The moon completes one rotation around its axis in the same time it takes to orbit the Earth.",
+        ]
+      };
 
       function updateMoonFact() {
         const randomFact =
-          moonFacts[Math.floor(Math.random() * moonFacts.length)];
+          moonFacts[currentLanguage][Math.floor(Math.random() * moonFacts[currentLanguage].length)];
         document.getElementById(
           "moonFact"
-        ).textContent = `Curiosidade: ${randomFact}`;
+        ).textContent = `${translations[currentLanguage].funFact} ${randomFact}`;
       }
 
       function updateUI(data) {
         document.getElementById("moonPhase").innerText =
-          translatePhase(data.moon.phase_name) || "Desconhecida";
+          translatePhase(data.moon.phase_name) || translations[currentLanguage].unknown;
         document.getElementById("illumination").innerText =
           data.moon.illumination || "0%";
         document.getElementById(
           "moonAge"
-        ).innerText = `${data.moon.age_days} dias`;
+        ).innerText = `${data.moon.age_days} ${translations[currentLanguage].days}`;
         document.getElementById("moonSign").innerText =
-          data.moon.zodiac.moon_sign;
+          translateZodiacSign(data.moon.zodiac.moon_sign);
         document.getElementById("sunSign").innerText =
-          data.moon.zodiac.sun_sign;
+          translateZodiacSign(data.moon.zodiac.sun_sign);
         document.getElementById("moonrise").innerText =
           data.moon.moonrise || "N/A";
         document.getElementById("moonset").innerText =
@@ -610,6 +862,7 @@
           moonLight.intensity = 0.5 + illuminationPercentage * 0.5;
         }
 
+        updateCurrentPhase(data.moon.phase_name);
         updateFullMoonCountdown(data.moon_phases.full_moon.next.datestamp);
         updateMoonVisibility(data.moon.moon_altitude);
         updateMoonFact();
@@ -617,14 +870,18 @@
 
       document.getElementById("reloadBtn").addEventListener("click", () => {
         document.querySelectorAll(".highlight").forEach((el) => {
-          el.innerText = "Carregando...";
+          el.innerText = translations[currentLanguage].loading;
         });
         getMoonData();
       });
 
+      document.getElementById("languageSelector").addEventListener("change", function() {
+        changeLanguage(this.value);
+      });
+
       init3DMoon();
       getMoonData();
-      setInterval(updateClock, 1000);
+      setInterval(updateDateTime, 1000);
     </script>
   </body>
 </html>
