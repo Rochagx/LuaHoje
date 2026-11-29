@@ -692,17 +692,7 @@ nav ul li a:hover {
 
       async function getMoonData() {
         try {
-          const response = await fetch(
-            "https://moon-phase.p.rapidapi.com/advanced?lat=51.4768&lon=-0.0004",
-            {
-              method: "GET",
-              headers: {
-                "X-RapidAPI-Key":
-                  "c42515c815msh3a0155c76cc099ap1c5e49jsn68532df9ec69",
-                "X-RapidAPI-Host": "moon-phase.p.rapidapi.com",
-              },
-            }
-          );
+          const response = await fetch("/api/moon?lat=51.4768&lon=-0.0004");
 
           if (!response.ok) {
             throw new Error(`Erro na requisição: ${response.status}`);
