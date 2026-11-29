@@ -12,8 +12,11 @@ import os
 # Configurar a localização para português do Brasil
 locale.setlocale(locale.LC_TIME, 'pt_BR.UTF-8')
 
-# Configure sua chave API do Google
-genai.configure(api_key='AIzaSyDxv4OUtgK4rSXII6YZsGmxBUxZgz04wHc')
+# Chave da API do Google (Gemini), lida do ambiente
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+if not GEMINI_API_KEY:
+    raise SystemExit("Defina a variável de ambiente GEMINI_API_KEY (veja o README).")
+genai.configure(api_key=GEMINI_API_KEY)
 
 # Escolha um modelo
 model = genai.GenerativeModel('gemini-pro')
@@ -82,7 +85,7 @@ def get_image_url(topic):
     # Combina o tópico do artigo com os termos de astronomia
     query = f"{topic},{','.join(random_terms)}"
     
-    unsplash_access_key = os.environ.get('UNSPLASH_ACCESS_KEY', 'CCA6b6VrxNsTzdDxgJ8HuhJE-dxT45m0icyAmBxDPT4')
+    unsplash_access_key = os.environ.get('UNSPLASH_ACCESS_KEY')
     search_url = f"https://api.unsplash.com/photos/random?query={query}&client_id={unsplash_access_key}&orientation=landscape"
     
     response = requests.get(search_url)
